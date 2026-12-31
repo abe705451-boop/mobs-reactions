@@ -101,11 +101,11 @@ public class Aldeanos implements ModInitializer {
             if (!aldeanos.isEmpty()) {
                 jugarConGolem(level, aldeanos);
                 flores(level, aldeanos);
-                if (ticks % 40 == 0) incendios(level, p, aldeanos);
+                if (ticks % 60 == 0) incendios(level, p, aldeanos);
                 if (ticks % 600 == 0) empezarRobo(p, aldeanos);
                 if (ticks % 200 == 0) oficios(p, aldeanos);
             }
-            if (ticks % 40 == 0) dianas(level, p);
+            if (ticks % 100 == 0) dianas(level, p);
         }
         moverJuegos();
         moverPescas();
@@ -167,7 +167,7 @@ public class Aldeanos implements ModInitializer {
                 v.getNavigation().moveTo(fuego.getX(), fuego.getY(), fuego.getZ(), 0.8);
                 continue;
             }
-            sostener(v, Items.POTION, 100);
+            sostener(v, Items.Splash potion, 100);
             v.getLookControl().setLookAt(fuego.getX(), fuego.getY(), fuego.getZ());
             level.sendParticles(ParticleTypes.SPLASH, fuego.getX() + 0.5, fuego.getY() + 0.5, fuego.getZ() + 0.5,
                     40, 0.4, 0.4, 0.4, 0);
@@ -189,7 +189,7 @@ public class Aldeanos implements ModInitializer {
             robos.put(p.getUUID(), r);
             OCUPADOS.add(v.getUUID());
             sostener(v, Items.EMERALD, 1200);
-            decir(p, "¡Un niño aldeano te robó una esmeralda! Atrápalo con clic derecho, o agáchate y haz clic en un adulto.");
+            decir(p, "¡OH NO UN ALDEANO BEBE TE ROBO UNA ESMERALDA,RECUPERALA!.");
             return;
         }
     }
@@ -312,12 +312,12 @@ public class Aldeanos implements ModInitializer {
         for (BlockPos pos : BlockPos.betweenClosed(v.blockPosition().offset(-4, -1, -4), v.blockPosition().offset(4, 2, 4))) {
             BlockState estado = level.getBlockState(pos);
             if (!estado.is(Blocks.LECTERN) || estado.getValue(LecternBlock.HAS_BOOK)) continue;
-            String[] inicios = { "Hoy el pan salió quemado, pero pasó algo mejor.",
+            String[] inicios = { "un aldeano vende reparacion,¡POR MENOS ESMERALDAS!.",
                     "Mientras ordenaba estantes, escuché un alboroto.",
-                    "El gólem jura que no lo vio, pero yo sí." };
-            String[] finales = { "Desde entonces las gallinas hablan de ello.",
+                    "El gólem no lo vio, pero yo sí." };
+            String[] finales = { "TODOS LOS ALDEANOS LO SABEN.",
                     "Cobraré una esmeralda a quien quiera oírlo otra vez.",
-                    "Por las dudas, cerré bien la puerta." };
+                    "espero que no me encirre en un cuartito oscuro como mis hermanos." };
             String texto = inicios[azar.nextInt(inicios.length)] + "\n\n"
                     + p.getName().getString() + " " + hazana + ".\n\n" + finales[azar.nextInt(finales.length)];
             ItemStack libro = new ItemStack(Items.WRITTEN_BOOK);
