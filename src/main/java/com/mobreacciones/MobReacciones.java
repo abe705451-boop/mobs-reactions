@@ -201,7 +201,7 @@ public class MobReacciones implements ModInitializer {
         ServerLevel level = p.level();
         Juego j = juegos.get(p.getUUID());
         for (Villager v : level.getEntitiesOfClass(Villager.class, p.getBoundingBox().inflate(10))) {
-            if (v.isSleeping() || (j != null && j.ninos.containsKey(v))) continue;
+            if (v.isSleeping() || Aldeanos.OCUPADOS.contains(v.getUUID()) || (j != null && j.ninos.containsKey(v))) continue;
             v.getNavigation().stop();
             v.getLookControl().setLookAt(p, 30, 30);
             if (level.getRandom().nextInt(80) == 0) emoji(level, v, ParticleTypes.HAPPY_VILLAGER);
