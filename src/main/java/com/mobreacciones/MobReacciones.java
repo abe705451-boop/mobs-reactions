@@ -308,7 +308,7 @@ public class MobReacciones implements ModInitializer {
         if (!level.isRainingAt(p.blockPosition())) return;
         for (TamableAnimal t : level.getEntitiesOfClass(TamableAnimal.class, p.getBoundingBox().inflate(16))) {
             // Las sentadas se quedan sentadas
-            if (!t.isTame() || t.getOwner() != p || t.isOrderedToSit()) continue;
+            if (!t.isTame() || t.getOwner() != p || t.isOrderedToSit() || Mascotas.CON_ORDEN.contains(t.getUUID())) continue;
             if (t.distanceTo(p) > 1.5) t.getNavigation().moveTo(p, 1.2);
         }
     }
