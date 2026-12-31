@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "id": "mobreacciones",
-  "version": "0.1.0",
-  "name": "Mob Reacciones",
-  "environment": "*",
-  "entrypoints": { "main": ["com.mobreacciones.MobReacciones"] },
-  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
-}
