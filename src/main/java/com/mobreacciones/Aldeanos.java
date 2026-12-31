@@ -338,7 +338,7 @@ public class Aldeanos implements ModInitializer {
         if (puesto == null) return;
         for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32),
                 e -> es(e, "pillager") && e.getTarget() == null)) {
-            if (!level.structureManager().getStructureAt(m.blockPosition(), puesto).isValid()) continue;
+            if (level.structureManager().getStructureAt(m.blockPosition(), puesto).getPieces().isEmpty()) continue;
             for (BlockPos pos : BlockPos.betweenClosed(m.blockPosition().offset(-10, -3, -10), m.blockPosition().offset(10, 5, 10))) {
                 if (!level.getBlockState(pos).is(Blocks.TARGET)) continue;
                 Entity flecha = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("arrow"))
